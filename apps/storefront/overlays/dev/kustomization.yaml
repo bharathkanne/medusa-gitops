@@ -6,4 +6,4 @@ resources:
 images:
 - name: medusa-storefront
   newName: medusaacr.azurecr.io/medusa-storefront
-  digest: sha256:9902bfafc63934e179c1ef84b9c048f4dc85633c5256d7feae75d2711ec1a64f
+  digest: sha256:d11fc4c5c9119d815861662bc2f26da2c7b9fc79c7b174db2342e0072a740485
