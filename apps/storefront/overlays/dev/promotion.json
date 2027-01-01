@@ -1,8 +1,8 @@
 {
   "application": "storefront",
-  "buildId": 0,
-  "sourceCommit": "",
-  "imageReference": "",
-  "imageDigest": "",
-  "promotedAt": ""
+  "buildId": 219,
+  "sourceCommit": "034e4ecc21782174063fa8d16f0d6e0f881f88f0",
+  "imageReference": "medusaacr.azurecr.io/medusa-storefront@sha256:9902bfafc63934e179c1ef84b9c048f4dc85633c5256d7feae75d2711ec1a64f",
+  "imageDigest": "sha256:9902bfafc63934e179c1ef84b9c048f4dc85633c5256d7feae75d2711ec1a64f",
+  "promotedAt": "2027-01-01T18:43:18.659610+00:00"
 }
