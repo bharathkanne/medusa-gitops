@@ -13,8 +13,13 @@ data:
 
   DB_SSL_DISABLE: "true"
 
-  MEDUSA_BACKEND_URL: "http://localhost:9000"
+  
 
   STORE_CORS: "http://localhost:8000,http://localhost:3000"
-  ADMIN_CORS: "http://localhost:9000"
-  AUTH_CORS: "http://localhost:9000,http://localhost:8000,http://localhost:3000"
+ 
+  
+  MEDUSA_BACKEND_URL: "https://medujsa.duckdns.org"
+
+  ADMIN_CORS: "https://medujsa.duckdns.org"
+
+  AUTH_CORS: "https://medujsa.duckdns.org,http://localhost:8000,http://localhost:3000"
