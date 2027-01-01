@@ -1,5 +1,7 @@
 {
-  "buildId": 0,
-  "sourceCommit": null,
-  "imageReference": null
+  "buildId": 211,
+  "sourceCommit": "afe7dbee4b1d4c721b1ae6761475d6ae27031bb6",
+  "imageReference": "medusaacr.azurecr.io/medusa-backend@sha256:843e9cf50854dc906a4cb11e08a2b97346e49d75ad656044a5b07a3e7d197ab5",
+  "imageDigest": "sha256:843e9cf50854dc906a4cb11e08a2b97346e49d75ad656044a5b07a3e7d197ab5",
+  "promotedAt": "2027-01-01T13:45:58.276308+00:00"
 }

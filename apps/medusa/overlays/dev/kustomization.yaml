@@ -8,5 +8,5 @@ resources:
 
 images:
   - name: medusa-backend
-    newName: medusa-backend
-    newTag: bootstrap
+    newName: medusaacr.azurecr.io/medusa-backend
+    digest: sha256:843e9cf50854dc906a4cb11e08a2b97346e49d75ad656044a5b07a3e7d197ab5
