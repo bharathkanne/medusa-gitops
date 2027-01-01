@@ -1,7 +1,8 @@
 {
-  "buildId": 212,
-  "sourceCommit": "54fb3a86b9a4327cdb8c8746cacf39f3554ff725",
-  "imageReference": "medusaacr.azurecr.io/medusa-backend@sha256:4f5ef5f5fed7be5c6fe36f1e170127d95849e69c48b5b795512ea303d92a1a6d",
-  "imageDigest": "sha256:4f5ef5f5fed7be5c6fe36f1e170127d95849e69c48b5b795512ea303d92a1a6d",
-  "promotedAt": "2027-01-01T15:03:15.688946+00:00"
+  "application": "backend",
+  "buildId": 219,
+  "sourceCommit": "034e4ecc21782174063fa8d16f0d6e0f881f88f0",
+  "imageReference": "medusaacr.azurecr.io/medusa-backend@sha256:62aa3787ce0781b6a57512b7911c5558a020f038e58e3559e4ab6aae080b68d8",
+  "imageDigest": "sha256:62aa3787ce0781b6a57512b7911c5558a020f038e58e3559e4ab6aae080b68d8",
+  "promotedAt": "2027-01-01T18:36:18.860432+00:00"
 }
