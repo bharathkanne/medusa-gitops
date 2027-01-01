@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: medusa-config
+  annotations:
+    argocd.argoproj.io/sync-wave: "-3"
+
+data:
+  NODE_ENV: "testing"
+  PORT: "9000"
+  DB_SSL_DISABLED: "true"
+  MEDUSA_BACKEND_URL: "http://localhost:9000"
+  STORE_CORS: "http://localhost:8000,http://localhost:3000"
+  ADMIN_CORS: "http://localhost:9000"
+  AUTH_CORS: "http://localhost:9000,http://localhost:8000,http://localhost:3000"

@@ -1,0 +1,67 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: medusa-migrate
+
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 900
+
+  template:
+    metadata:
+      labels:
+        app: medusa-migrate
+
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+
+      imagePullSecrets:
+        - name: acr-pull-secret
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: migrate
+          image: medusa-backend:bootstrap
+
+          command:
+            - medusa
+            - db:migrate
+
+          envFrom:
+            - configMapRef:
+                name: medusa-config
+            - secretRef:
+                name: medusa-secret
+
+          env:
+            - name: WORKER_MODE
+              value: "shared"
+
+            - name: ADMIN_DISABLED
+              value: "true"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi

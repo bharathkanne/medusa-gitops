@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: medusa-worker
+
+  labels:
+    app: medusa-worker
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+
+  selector:
+    matchLabels:
+      app: medusa-worker
+
+  strategy:
+    type: RollingUpdate
+
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+
+  template:
+    metadata:
+      labels:
+        app: medusa-worker
+
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+
+      imagePullSecrets:
+        - name: acr-pull-secret
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: medusa-worker
+          image: medusa-backend:bootstrap
+          imagePullPolicy: IfNotPresent
+
+          envFrom:
+            - configMapRef:
+                name: medusa-config
+
+            - secretRef:
+                name: medusa-secret
+
+          env:
+            - name: WORKER_MODE
+              value: "worker"
+
+            - name: ADMIN_DISABLED
+              value: "true"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+
+            limits:
+              cpu: "2"
+              memory: 2Gi

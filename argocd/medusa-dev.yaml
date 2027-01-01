@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: medusa-dev
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/bharathkanne/medusa-gitops.git
+    targetRevision: main
+    path: apps/medusa/overlays/dev
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: medusa-dev
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+
+    retry:
+      limit: 3
+
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 2m
