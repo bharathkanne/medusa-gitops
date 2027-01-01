@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: medusa-storefront
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: medusa-storefront
+
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP
