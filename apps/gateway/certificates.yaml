@@ -1,9 +1,12 @@
+# Verify the staging certificate first during a rollout to check public HTTP-01.
+# cert-manager creates and renews the staging TLS Secret in this namespace.
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: medusa-tls-staging
   namespace: medusa-dev
   annotations:
+    # Keep the Certificate if the Argo CD application is pruned or deleted.
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
 spec:
   secretName: medusa-tls-staging
@@ -14,12 +17,15 @@ spec:
   dnsNames:
     - medujsa.duckdns.org
 ---
+# Then verify the production certificate used by the Gateway HTTPS listener.
+# cert-manager reconciles the two Certificates independently.
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: medusa-tls
   namespace: medusa-dev
   annotations:
+    # Preserve the production Certificate across Argo CD prune and delete operations.
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
 spec:
   secretName: medusa-tls

@@ -1,3 +1,6 @@
+# Argo CD Application for the Next.js storefront in medusa-dev.
+# Wave -2 creates its ConfigMap. Wave 0 applies the Deployment and Service.
+# Traffic reaches the storefront through the separate Gateway application.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 
@@ -8,6 +11,7 @@ metadata:
 spec:
   project: default
 
+  # Build the development overlay using the image digest promoted to main.
   source:
     repoURL: https://github.com/bharathkanne/medusa-gitops.git
     targetRevision: main
@@ -18,11 +22,13 @@ spec:
     namespace: medusa-dev
 
   syncPolicy:
+    # Reconcile promoted images and restore resources that drift from Git.
     automated:
       prune: true
       selfHeal: true
       allowEmpty: false
 
+    # Create the destination namespace if needed and remove obsolete resources last.
     syncOptions:
       - CreateNamespace=true
       - PruneLast=true

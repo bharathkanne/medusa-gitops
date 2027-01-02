@@ -1,3 +1,5 @@
+# Runtime settings shared by the Medusa server, worker and migration Job.
+# Database credentials and signing keys are read from the existing medusa-secret.
 apiVersion: v1
 kind: ConfigMap
 
@@ -5,6 +7,7 @@ metadata:
   name: medusa-config
 
   annotations:
+    # Wave -3 makes the ConfigMap available before the data services and Job.
     argocd.argoproj.io/sync-wave: "-3"
 
 data:
@@ -15,9 +18,11 @@ data:
 
   
 
+  # Medusa reads the Store, Admin and Auth browser origin lists at startup.
   STORE_CORS: "https://medujsa.duckdns.org,http://localhost:8000,http://localhost:3000"
  
   
+  # The Admin UI uses the public HTTPS URL to reach the Medusa API.
   MEDUSA_BACKEND_URL: "https://medujsa.duckdns.org"
 
   ADMIN_CORS: "https://medujsa.duckdns.org"

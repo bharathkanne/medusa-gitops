@@ -1,3 +1,5 @@
+# Internal endpoint for the Gateway storefront route. Kubernetes sends traffic
+# on port 8000 to ready Next.js pods selected by the app label.
 apiVersion: v1
 kind: Service
 

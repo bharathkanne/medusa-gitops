@@ -1,3 +1,4 @@
+# Envoy uses this policy to identify the original client through the Nginx edge.
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: ClientTrafficPolicy
 metadata:
@@ -10,5 +11,6 @@ spec:
       name: medusa-gateway
   clientIPDetection:
     xForwardedFor:
+      # Trust X-Forwarded-For from the VM's Minikube Docker bridge address only.
       trustedCIDRs:
         - 192.168.49.1/32

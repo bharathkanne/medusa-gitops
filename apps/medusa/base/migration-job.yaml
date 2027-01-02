@@ -1,3 +1,5 @@
+# Argo CD runs this Job to bring the PostgreSQL schema up to date with the
+# backend image before rolling out the server and worker.
 apiVersion: batch/v1
 kind: Job
 
@@ -5,11 +7,14 @@ metadata:
   name: medusa-migrate
 
   annotations:
+    # The Sync hook runs in wave -1 after the data services in wave -2.
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/sync-wave: "-1"
+    # Replace the previous hook when launching a new one and remove successful Jobs.
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 
 spec:
+  # Limit retries and total runtime so a failed migration stops the sync.
   backoffLimit: 2
   activeDeadlineSeconds: 900
 
@@ -33,6 +38,7 @@ spec:
 
       containers:
         - name: migrate
+          # The dev overlay pins the same image digest for migrations and workloads.
           image: medusa-backend:bootstrap
 
           command:

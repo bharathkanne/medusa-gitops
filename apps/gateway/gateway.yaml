@@ -1,3 +1,4 @@
+# This Gateway accepts Medusa traffic from the VM's Nginx edge through Envoy.
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
@@ -6,19 +7,23 @@ metadata:
 spec:
   gatewayClassName: medusa-gateway-class
   listeners:
+    # HTTP receives the cert-manager solver routes and the general HTTPS redirect.
     - name: http
       protocol: HTTP
       port: 80
       hostname: medujsa.duckdns.org
       allowedRoutes:
+        # Restrict route attachment to resources in medusa-dev.
         namespaces:
           from: Same
+    # HTTPS terminates the verified upstream TLS connection from Nginx.
     - name: https
       protocol: HTTPS
       port: 443
       hostname: medujsa.duckdns.org
       tls:
         mode: Terminate
+        # cert-manager writes the production certificate and key to this Secret.
         certificateRefs:
           - kind: Secret
             name: medusa-tls

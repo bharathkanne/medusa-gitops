@@ -1,3 +1,6 @@
+# Argo CD renders this development overlay for the medusa-dev namespace.
+# It imports the storefront base and pins the image from Azure Container Registry.
+# The promotion pipeline updates the digest for each approved image.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: medusa-dev

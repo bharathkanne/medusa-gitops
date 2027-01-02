@@ -1,9 +1,12 @@
+# Runtime settings for the Next.js storefront process. Public Next.js variables
+# such as the backend URL are supplied when the storefront image is built.
 apiVersion: v1
 kind: ConfigMap
 
 metadata:
   name: storefront-config
   annotations:
+    # Wave -2 creates the ConfigMap before the storefront Deployment in wave 0.
     argocd.argoproj.io/sync-wave: "-2"
 
 data:

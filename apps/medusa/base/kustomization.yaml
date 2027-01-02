@@ -1,3 +1,6 @@
+# The shared backend base groups runtime configuration, data services,
+# migrations and workloads. The overlay supplies the namespace and image digest.
+# Argo CD sync-wave annotations determine the order of deployment.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:

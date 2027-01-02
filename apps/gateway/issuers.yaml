@@ -1,3 +1,4 @@
+# The staging issuer verifies the ACME flow against Let's Encrypt's test endpoint.
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:
@@ -7,6 +8,7 @@ metadata:
 spec:
   acme:
     server: https://acme-staging-v02.api.letsencrypt.org/directory
+    # cert-manager stores the ACME account key in a Secret it manages.
     privateKeySecretRef:
       name: letsencrypt-staging-account
     solvers:
@@ -14,6 +16,8 @@ spec:
           dnsNames:
             - medujsa.duckdns.org
         http01:
+          # cert-manager creates a temporary HTTPRoute on the port 80 listener.
+          # Envoy reaches the temporary solver pod through a ClusterIP Service.
           gatewayHTTPRoute:
             serviceType: ClusterIP
             parentRefs:
@@ -23,6 +27,8 @@ spec:
                 namespace: medusa-dev
                 sectionName: http
 ---
+# The production issuer uses the same HTTP-01 path and a separate ACME account.
+# Its certificate is the one the Gateway serves on its HTTPS listener.
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:

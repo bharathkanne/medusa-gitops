@@ -1,3 +1,5 @@
+# Runs Medusa background jobs in the default wave 0 after the migration Job.
+# It shares the backend image and runtime settings with the server.
 apiVersion: apps/v1
 kind: Deployment
 
@@ -29,6 +31,7 @@ spec:
 
     spec:
       automountServiceAccountToken: false
+      # Give Medusa time to shut down its background processing on termination.
       terminationGracePeriodSeconds: 60
 
       imagePullSecrets:
@@ -53,6 +56,7 @@ spec:
             - secretRef:
                 name: medusa-secret
 
+          # Start in worker mode with the Admin UI disabled.
           env:
             - name: WORKER_MODE
               value: "worker"

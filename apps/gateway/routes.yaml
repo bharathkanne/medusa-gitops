@@ -1,3 +1,5 @@
+# HTTP redirects to HTTPS. cert-manager's temporary exact challenge paths take
+# precedence over this catch-all rule during issuance and renewal.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -16,6 +18,7 @@ spec:
             scheme: https
             statusCode: 301
 ---
+# On HTTPS, Medusa Admin, API, health, static and webhook paths go to the backend.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -40,6 +43,8 @@ spec:
         - name: medusa-server
           port: 9000
 ---
+# On HTTPS, the root redirects to the default storefront region. Requests that
+# do not match the root redirect or a backend path go to the storefront Service.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

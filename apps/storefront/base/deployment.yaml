@@ -1,3 +1,4 @@
+# Runs the Next.js storefront. Argo CD applies it in wave 0 after its ConfigMap.
 apiVersion: apps/v1
 kind: Deployment
 
@@ -13,6 +14,7 @@ spec:
   revisionHistoryLimit: 5
   progressDeadlineSeconds: 600
 
+  # Bring up and check a replacement pod before taking the previous replica out.
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -45,6 +47,7 @@ spec:
 
       containers:
         - name: storefront
+          # The dev overlay replaces this placeholder with the promoted image digest.
           image: medusa-storefront:bootstrap
           imagePullPolicy: IfNotPresent
 
@@ -57,12 +60,15 @@ spec:
             - configMapRef:
                 name: storefront-config
 
+          # Wait for the Next.js process to open its HTTP port.
           startupProbe:
             tcpSocket:
               port: http
             periodSeconds: 5
             failureThreshold: 30
 
+          # Test a real storefront page, including its Medusa region lookup,
+          # before sending traffic to the pod through the Service.
           readinessProbe:
             httpGet:
               path: /dk/store
@@ -72,6 +78,7 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 3
 
+          # Check the listener so a backend outage alone does not trigger restarts.
           livenessProbe:
             tcpSocket:
               port: http
@@ -100,6 +107,7 @@ spec:
             - name: tmp
               mountPath: /tmp
 
+      # Cache and scratch files are local to each pod and can be recreated.
       volumes:
         - name: next-cache
           emptyDir:

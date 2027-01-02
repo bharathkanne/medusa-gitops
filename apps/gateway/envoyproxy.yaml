@@ -1,3 +1,4 @@
+# The GatewayClass uses this EnvoyProxy to configure the generated Envoy Service.
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
@@ -8,8 +9,11 @@ spec:
     type: Kubernetes
     kubernetes:
       envoyService:
+        # The VM reaches the single Minikube node directly. Local traffic policy
+        # sends connections to a proxy on that node and preserves the source IP.
         type: NodePort
         externalTrafficPolicy: Local
+        # Keep both NodePorts aligned with the upstreams in ops/nginx/medusa.conf.
         patch:
           type: StrategicMerge
           value:

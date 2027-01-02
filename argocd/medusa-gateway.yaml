@@ -1,3 +1,6 @@
+# Argo CD Application for the Envoy Gateway resources and cert-manager issuers
+# and certificates. The two controllers must already be installed in the cluster.
+# The HTTPS runbook in docs/https-gateway.md describes issuance and edge cutover.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -5,6 +8,7 @@ metadata:
   namespace: argocd
 spec:
   project: default
+  # Render the Gateway Kustomization as the desired state for this application.
   source:
     repoURL: https://github.com/bharathkanne/medusa-gitops.git
     targetRevision: main
@@ -17,5 +21,6 @@ spec:
       enabled: true
       prune: true
       selfHeal: true
+    # Remove obsolete resources only after the new resources are healthy.
     syncOptions:
       - PruneLast=true

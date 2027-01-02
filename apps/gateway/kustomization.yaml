@@ -1,3 +1,7 @@
+# Argo CD builds this directory to manage the Medusa Gateway resources.
+# The cluster must already have Envoy Gateway and cert-manager with their CRDs.
+# The resource list groups the proxy, listeners, certificates and routes.
+# Kubernetes controllers reconcile their dependencies asynchronously.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
