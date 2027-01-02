@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: medusa-gateway
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/bharathkanne/medusa-gitops.git
+    targetRevision: main
+    path: apps/gateway
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: medusa-dev
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - PruneLast=true

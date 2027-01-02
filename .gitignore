@@ -4,3 +4,5 @@
 *.key
 *.kubeconfig
 secrets/
+/.vscode/
+/me/

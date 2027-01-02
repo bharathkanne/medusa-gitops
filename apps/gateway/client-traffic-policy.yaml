@@ -1,0 +1,14 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: medusa-edge-client-ip
+  namespace: medusa-dev
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: medusa-gateway
+  clientIPDetection:
+    xForwardedFor:
+      trustedCIDRs:
+        - 192.168.49.1/32

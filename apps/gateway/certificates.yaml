@@ -1,0 +1,31 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: medusa-tls-staging
+  namespace: medusa-dev
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  secretName: medusa-tls-staging
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  dnsNames:
+    - medujsa.duckdns.org
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: medusa-tls
+  namespace: medusa-dev
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  secretName: medusa-tls
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  dnsNames:
+    - medujsa.duckdns.org
